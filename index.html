@@ -8,6 +8,7 @@
   <meta name="keywords" content="AV system integration Rwanda, audio visual solutions Kigali, LED screen Rwanda, smart classroom Rwanda, meeting room AV Rwanda, digital signage Rwanda, control room setup Kigali, networking solutions Rwanda, Alpha Computer LTD"/>
   <meta name="robots" content="index, follow"/>
   <meta name="author" content="Alpha Computer LTD"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="canonical" href="https://www.alphacomputer.rw/index.html"/>
 
   <!-- Open Graph / Facebook -->
@@ -149,7 +150,7 @@
 
   <div class="hero-content">
     <div class="hero-badge" id="hero-badge">
-      <div class="badge-icon">🖥️</div>
+      <div class="badge-icon"><i class="fa-solid fa-tv"></i></div>
       <span id="hero-badge-text">Interactive Flat Panels</span>
     </div>
     <h1 id="hero-title">Interactive<br>Flat Panels</h1>
@@ -167,7 +168,7 @@
 <section class="about-section" id="about">
   <div class="about-grid">
     <div class="about-text animate-on-scroll">
-      <div class="section-label">ABOUT US</div>
+      <div class="section-label">ABOUT Alpha</div>
       <h2 class="section-title">Rwanda's Leading <span class="accent">Technology Partner</span></h2>
       <div class="section-divider"></div>
       <p> Alpha Computer LTD is a leading technology solutions provider, specializing in cutting-edge LED screens, interactive displays, audio-visual systems, and networking solutions. We are committed to delivering innovative and reliable technology that empowers businesses, educational institutions, government agencies, and event organizers across Rwanda and the region.</p>
@@ -184,35 +185,35 @@
 <section class="industries-section">
   <div class="industries-grid">
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">🎓</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-graduation-cap"></i></div>
       <span>Education</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">🏢</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-building"></i></div>
       <span>Corporate</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">🏛️</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-building-columns"></i></div>
       <span>Government</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">🎭</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;">🎭</div>
       <span>Events & Entertainment</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">🏥</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-hospital"></i></div>
       <span>Healthcare</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">🏨</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-hotel"></i></div>
       <span>Hospitality</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">🛍️</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;">🛍️</div>
       <span>Retail</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon">⛪</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-church"></i></div>
       <span>Houses of Worship</span>
     </div>
   </div>
@@ -262,9 +263,17 @@
   <h2>Ready to Transform Your <span>Technology Infrastructure?</span></h2>
   <p>Contact us today to discuss your technology needs and discover how we can help your organization succeed</p>
   <div class="cta-btns">
-    <a href="support.html"><button class="btn-primary" style="padding:14px 32px">✉ Contact Us</button></a>
-    <a href="support.html"><button class="btn-secondary" style="padding:14px 32px">📞 Request a Quote</button></a>
-  </div>
+    <a href="https://wa.me/+250788310989" target="_blank">
+  <button class="btn-primary" style="padding:14px 32px">
+    <i class="fa-solid fa-user-tag"></i> Contact Us
+  </button>
+</a>
+<a href="https://wa.me/+250788310989" target="_blank">
+  <button class="btn-secondary" style="padding:14px 32px">
+    <i class="fa-solid fa-phone" style="margin-right:8px;"></i>
+    Request a Quote
+  </button>
+</a>  </div>
 </section>
 
 <div id="footer-container"></div>
@@ -281,8 +290,8 @@ initScrollAnimations();
 
 // Hero slides data
 const slides = [
-  { badge: '🖥️', badgeText: 'Interactive Flat Panels', title: 'Interactive<br>Flat Panels', desc: 'Touch-enabled displays for education, collaboration, and presentations in any environment' },
-  { badge: '🔧', badgeText: 'After Sales Services', title: 'After Sales<br> Services', desc: 'From installation to maintenance and training — expert support every step of the way' },
+  { badge: '<i class="fa-solid fa-tv"></i>', badgeText: 'Interactive Flat Panels', title: 'Interactive<br>Flat Panels', desc: 'Touch-enabled displays for education, collaboration, and presentations in any environment' },
+  { badge: '<i class="fa-solid fa-tv"></i>', badgeText: 'After Sales Services', title: 'After Sales<br> Services', desc: 'From installation to maintenance and training — expert support every step of the way' },
 ];
 
 let currentSlide = 0;
@@ -305,12 +314,13 @@ function goToSlide(n) {
   slideEls[currentSlide].classList.add('active');
   document.querySelectorAll('.hero-indicator')[currentSlide].classList.add('active');
   const s = slides[currentSlide];
+  document.querySelector('.badge-icon').innerHTML = s.badge;
   document.getElementById('hero-badge-text').textContent = s.badgeText;
   document.getElementById('hero-title').innerHTML = s.title;
   document.getElementById('hero-desc').textContent = s.desc;
 }
 
-setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 6000);
 
 // Partners carousel with real logos
 const partners = [

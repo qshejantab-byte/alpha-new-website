@@ -591,6 +591,7 @@ img { max-width: 100%; }
 .mvv-card.vision { background: var(--blue-dark); }
 
 .mvv-icon {
+  color: white;
   width: 52px; height: 52px;
   background: var(--orange);
   border-radius: 12px;
@@ -622,6 +623,7 @@ img { max-width: 100%; }
 .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 
 .value-icon {
+  color: white;
   width: 52px; height: 52px;
   background: var(--blue-primary);
   border-radius: 12px;
@@ -652,7 +654,11 @@ img { max-width: 100%; }
   gap: 40px;
 }
 
-.stat-item {}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 .stat-number {
   font-family: 'Barlow Condensed', sans-serif;
@@ -1214,6 +1220,7 @@ img { max-width: 100%; }
 .expertise-card.featured .expertise-icon { background: var(--orange); }
 
 .expertise-icon {
+  color: white;
   width: 52px; height: 52px;
   background: var(--blue-primary);
   border-radius: 12px;
@@ -1280,7 +1287,11 @@ img { max-width: 100%; }
   align-items: start;
 }
 
-.contact-info-section {}
+.contact-info-section {
+  background: var(--gray-light);
+  border-radius: var(--radius-lg);
+  padding: 30px 24px;
+}
 
 .contact-item {
   display: flex;
@@ -1605,7 +1616,7 @@ img { max-width: 100%; }
   background: rgba(13, 27, 42, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  padding: 80px 25px 30px;
+  padding: 80px 25 px 30px;
   flex-direction: column;
   gap: 8px;
   z-index: 999;
