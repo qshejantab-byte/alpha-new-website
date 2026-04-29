@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /config/
+Disallow: /db.php
+Disallow: /dolibarr_config.php
+Disallow: /dolibarr_helpers.php
+Disallow: /login_handler.php
+Disallow: /quote_handler.php
+Disallow: /signup_handler.php
+Disallow: /support_handler.php
+Disallow: /setup.php
+Disallow: /test.php
+Disallow: /test_connection.php
+Disallow: /sql/
+
+Sitemap: https://www.alphacomputer.rw/sitemap.xml
