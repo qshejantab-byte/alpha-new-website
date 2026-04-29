@@ -168,7 +168,7 @@
 <section class="about-section" id="about">
   <div class="about-grid">
     <div class="about-text animate-on-scroll">
-      <div class="section-label">ABOUT Alpha</div>
+      <div class="section-label">ABOUT US</div>
       <h2 class="section-title">Rwanda's Leading <span class="accent">Technology Partner</span></h2>
       <div class="section-divider"></div>
       <p> Alpha Computer LTD is a leading technology solutions provider, specializing in cutting-edge LED screens, interactive displays, audio-visual systems, and networking solutions. We are committed to delivering innovative and reliable technology that empowers businesses, educational institutions, government agencies, and event organizers across Rwanda and the region.</p>
@@ -197,7 +197,7 @@
       <span>Government</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon" style="color:white;font-size:2rem;">🎭</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-star"></i></div>
       <span>Events & Entertainment</span>
     </div>
     <div class="industry-card animate-on-scroll">
@@ -209,7 +209,7 @@
       <span>Hospitality</span>
     </div>
     <div class="industry-card animate-on-scroll">
-      <div class="industry-icon" style="color:white;font-size:2rem;">🛍️</div>
+      <div class="industry-icon" style="color:white;font-size:2rem;"><i class="fa-solid fa-bag-shopping"></i></div>
       <span>Retail</span>
     </div>
     <div class="industry-card animate-on-scroll">
@@ -281,7 +281,7 @@
 <script src="shared.js"></script>
 <script>
 // Inject navbar & footer
-document.getElementById('navbar-container').innerHTML = getNavbar('Home');
+document.getElementById('navbar-container').innerHTML = getNavbar('About');
 document.getElementById('footer-container').innerHTML = getFooter();
 
 // Init navbar
@@ -291,7 +291,7 @@ initScrollAnimations();
 // Hero slides data
 const slides = [
   { badge: '<i class="fa-solid fa-tv"></i>', badgeText: 'Interactive Flat Panels', title: 'Interactive<br>Flat Panels', desc: 'Touch-enabled displays for education, collaboration, and presentations in any environment' },
-  { badge: '<i class="fa-solid fa-tv"></i>', badgeText: 'After Sales Services', title: 'After Sales<br> Services', desc: 'From installation to maintenance and training — expert support every step of the way' },
+  { badge: '<i class="fa-solid fa-screwdriver-wrench"></i>', badgeText: 'After Sales Services', title: 'After Sales<br> Services', desc: 'From installation to maintenance and training — expert support every step of the way' },
 ];
 
 let currentSlide = 0;
