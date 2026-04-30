@@ -89,7 +89,7 @@
     </div>
 
     <div class="product-detail-card animate-on-scroll">
-      <img src="images/Gemini_Generated_Image_jg17u1jg17u1jg17.png"Interactive Flat Panel - On Stand"/>
+      <img src="images/Gemini_Generated_Image_jg17u1jg17u1jg17.png" alt="Interactive Flat Panel - On Stand"/>
       <div class="product-detail-card-body">
         <div class="product-category">AUDIO VISUAL</div>
         <h3>Interactive Flat Panel — On Stand</h3>
@@ -190,7 +190,13 @@ initScrollAnimations();
 
 function requestQuote(productName) {
   const encoded = encodeURIComponent(productName);
-  window.location.href = 'request-quote.html?product=' + encoded;
+  const isSignedUp = localStorage.getItem('alpha_user_signed_up');
+  if (!isSignedUp) {
+    localStorage.setItem('alpha_quote_pending', productName);
+    window.location.href = 'signup.html?redirect=request-quote&product=' + encoded;
+  } else {
+    window.location.href = 'request-quote.html?product=' + encoded;
+  }
 }
 </script>
 </body>
