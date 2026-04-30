@@ -497,10 +497,10 @@
         <input type="text" id="q-custom-product" placeholder="Describe the specific product or item you need"/>
       </div>
 
-      <div class="form-group">
-        <label>Number of Units <span style="color:red">*</span></label>
+      <div class="form-group" id="quantity-group">
+        <label id="quantity-label">Number of Units <span style="color:red">*</span></label>
         <input type="number" id="q-quantity" min="1" value="1" placeholder="Enter quantity" style="max-width:200px;"/>
-        <p style="font-size:0.8rem;color:var(--gray-text);margin-top:6px">How many units of this product do you need?</p>
+        <p style="font-size:0.8rem;color:var(--gray-text);margin-top:6px" id="quantity-hint">How many units of this product do you need?</p>
       </div>
 
       <div class="form-group">
@@ -618,6 +618,25 @@
   document.getElementById('q-product').value = productName;
   document.getElementById('product-badge-text').textContent = 'Product: ' + productName;
   document.getElementById('step-product-name').textContent = productName;
+
+  // Products that hide quantity entirely
+  const noQuantityProducts = ['After Sales Maintenance','Installation & Configuration','Technical Support','Testing & Commissioning','Technical Training'];
+  // Products using square meters
+  const sqmProducts = ['LED Video Walls','LED Screens','LED Screen','LED Video Wall','Indoor LED Screen','Outdoor LED Screen'];
+
+  const quantityGroup = document.getElementById('quantity-group');
+  const quantityLabel = document.getElementById('quantity-label');
+  const quantityHint  = document.getElementById('quantity-hint');
+  const quantityInput = document.getElementById('q-quantity');
+
+  if (noQuantityProducts.includes(productName)) {
+    quantityGroup.style.display = 'none';
+  } else if (sqmProducts.includes(productName)) {
+    quantityLabel.innerHTML = 'Screen Size (m�) <span style="color:red">*</span>';
+    quantityInput.placeholder = 'Enter size in square meters';
+    quantityInput.value = '';
+    quantityHint.textContent = 'Enter the total screen area you need in square meters (m�).';
+  }
 
   // Show dropdown OR pre-filled based on product type
   if (productSubItems[productName]) {
@@ -782,11 +801,14 @@
         finalProduct = product + ' - ' + checked.join(', ');
       }
     }
-    const quantity = document.getElementById('q-quantity').value.trim();
+    const noQtyList = ['After Sales Maintenance','Installation & Configuration','Technical Support','Testing & Commissioning','Technical Training'];
+    const sqmList = ['LED Video Walls','LED Screens','LED Screen','LED Video Wall'];
+    const isNoQty = noQtyList.includes(productName);
+    const quantity = isNoQty ? 'N/A' : document.getElementById('q-quantity').value.trim();
     const desc = document.getElementById('q-description').value.trim();
     const errorEl = document.getElementById('q-error');
 
-    if (!name || !email || !subject || !quantity || parseInt(quantity) < 1 || !desc) {
+    if (!name || !email || !subject || (!isNoQty && (!quantity || parseInt(quantity) < 1)) || !desc) {
       errorEl.style.display = 'block';
       errorEl.textContent = '⚠️ Please fill in all required fields before submitting.';
       errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -831,10 +853,10 @@
             <span class="detail-label">Product</span>
             <span class="detail-value" style="color:var(--blue-primary)">${product}</span>
           </div>
-          <div class="detail-row">
-            <span class="detail-label">Units Requested</span>
-            <span class="detail-value">${quantity}</span>
-          </div>
+          \${!isNoQty ? \`<div class="detail-row">
+            <span class="detail-label">\${sqmList.includes(productName) ? 'Screen Size' : 'Units Requested'}</span>
+            <span class="detail-value">\${quantity}\${sqmList.includes(productName) ? ' m�' : ' unit(s)'}</span>
+          </div>\` : ''}
           <div class="detail-row">
             <span class="detail-label">Subject</span>
             <span class="detail-value">${subject}</span>
