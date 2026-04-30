@@ -130,24 +130,97 @@ function getFooter() {
 // Mobile nav toggle
 function toggleMobileNav() {
   const nav = document.getElementById('mobileNav');
+  const hamburger = document.getElementById('hamburger');
+  if (!nav) return;
+
   nav.classList.toggle('open');
+  if (hamburger) {
+    hamburger.classList.toggle('active');
+  }
+
+  // Prevent body scroll when mobile nav is open
+  if (nav.classList.contains('open')) {
+    document.body.style.overflow = 'hidden';
+  } else {
+    document.body.style.overflow = '';
+  }
 }
+
+// Close mobile nav when a link is clicked
+document.addEventListener('DOMContentLoaded', function() {
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav a');
+  const hamburger = document.getElementById('hamburger');
+
+  mobileNavLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      const mobileNav = document.getElementById('mobileNav');
+      if (mobileNav) {
+        mobileNav.classList.remove('open');
+      }
+      if (hamburger) {
+        hamburger.classList.remove('active');
+      }
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Close mobile nav when clicking outside
+  document.addEventListener('click', function(event) {
+    const navbar = document.getElementById('navbar');
+    const mobileNav = document.getElementById('mobileNav');
+    const hamburger = document.getElementById('hamburger');
+
+    if (mobileNav && mobileNav.classList.contains('open')) {
+      if (!navbar.contains(event.target) && !mobileNav.contains(event.target)) {
+        mobileNav.classList.remove('open');
+        if (hamburger) {
+          hamburger.classList.remove('active');
+        }
+        document.body.style.overflow = '';
+      }
+    }
+  });
+});
 
 // Navbar scroll effect
 function initNavbarScroll(isHomePage = false) {
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
 
+  const isMobile = () => window.innerWidth <= 768;
+
   if (!isHomePage) {
-    // Inner pages: always solid white
-    navbar.classList.add('solid');
+    if (isMobile()) {
+      // Mobile inner pages: transparent at top, frosted after scroll
+      function updateNavMobile() {
+        if (window.scrollY > 10) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+      updateNavMobile();
+      window.addEventListener('scroll', updateNavMobile);
+    } else {
+      // Desktop inner pages: always solid
+      navbar.classList.add('solid');
+    }
+
+    // Handle resize: switch between mobile/desktop behaviour
+    window.addEventListener('resize', function() {
+      if (isMobile()) {
+        navbar.classList.remove('solid');
+      } else {
+        navbar.classList.remove('scrolled');
+        navbar.classList.add('solid');
+      }
+    });
     return;
   }
 
-  // Home page: add home-page class for white nav links
+  // Home page (all screen sizes): transparent over hero, frosted after scroll
   navbar.classList.add('home-page');
 
-  // Home page: transparent over hero, after 10px = frosted glass
   function updateNav() {
     if (window.scrollY > 10) {
       navbar.classList.add('scrolled');
