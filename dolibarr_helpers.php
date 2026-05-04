@@ -8,7 +8,44 @@
 require_once 'dolibarr_config.php';
 
 /**
- * Send a request to the Dolibarr REST API
+ * Build a fresh cURL handle with SNI-safe options.
+ * A new handle is created for every request to prevent
+ * HTTP/2 connection coalescing causing a 421 Misdirected Request.
+ */
+function dolibarr_make_curl(string $url): \CurlHandle {
+    // Parse the hostname so we can set it explicitly as the SNI value
+    $host = parse_url($url, PHP_URL_HOST);
+
+    $ch = curl_init();
+    curl_setopt_array($ch, [
+        // Always open a fresh connection — never reuse one from a different host
+        CURLOPT_FRESH_CONNECT       => true,
+        CURLOPT_FORBID_REUSE        => true,
+
+        // Explicitly set the SNI hostname to match the URL host
+        CURLOPT_SSL_VERIFYPEER      => true,
+        CURLOPT_SSL_VERIFYHOST      => 2,
+
+        // Force HTTP/1.1 to avoid HTTP/2 connection coalescing (root cause of 421)
+        CURLOPT_HTTP_VERSION        => CURL_HTTP_VERSION_1_1,
+
+        // Set the Host header explicitly so it always matches the SNI
+        CURLOPT_HTTPHEADER          => [
+            'Host: ' . $host,
+            'Content-Type: application/json',
+            'DOLAPIKEY: ' . DOLIBARR_API_KEY,
+        ],
+
+        CURLOPT_RETURNTRANSFER      => true,
+        CURLOPT_TIMEOUT             => 15,
+        CURLOPT_CONNECTTIMEOUT      => 10,
+    ]);
+
+    return $ch;
+}
+
+/**
+ * Send a request to the Dolibarr REST API.
  *
  * @param string $method    'GET' or 'POST'
  * @param string $endpoint  e.g. '/thirdparties', '/proposals', '/tickets'
@@ -18,12 +55,8 @@ require_once 'dolibarr_config.php';
 function dolibarr_request(string $method, string $endpoint, array $data = []): array {
     $url = DOLIBARR_API_URL . $endpoint;
 
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        'Content-Type: application/json',
-        'DOLAPIKEY: ' . DOLIBARR_API_KEY
-    ]);
+    // Get a fresh, SNI-safe cURL handle for every request
+    $ch = dolibarr_make_curl($url);
 
     if ($method === 'POST') {
         curl_setopt($ch, CURLOPT_URL, $url);
@@ -44,6 +77,12 @@ function dolibarr_request(string $method, string $endpoint, array $data = []): a
     if ($curl_err) {
         error_log('[Dolibarr cURL Error] ' . $curl_err);
         return ['success' => false, 'data' => null, 'code' => 0];
+    }
+
+    // Catch 421 explicitly and log it clearly
+    if ($http_code === 421) {
+        error_log('[Dolibarr 421] Misdirected Request on endpoint: ' . $endpoint . ' — SNI mismatch. URL: ' . $url);
+        return ['success' => false, 'data' => null, 'code' => 421];
     }
 
     return [
